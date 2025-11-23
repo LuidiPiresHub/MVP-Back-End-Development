@@ -118,6 +118,7 @@ Renomie o arquivo `.env.example` para `.env` e depois execute no terminal:
 
 ``` bash
 npm install
+npx prisma migrate dev --name init
 npm run dev
 ```
 
