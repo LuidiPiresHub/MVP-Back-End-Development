@@ -50,6 +50,7 @@ avaliações, comentários, disponibilidade e autenticação.
       middlewares/
         isAdmin.js
         validateSchema.js
+        validateScore.js
         validateToken.js
 
       database/
@@ -119,39 +120,156 @@ Renomie o arquivo `.env.example` para `.env` e depois execute no terminal:
 ``` bash
 npm install
 npx prisma migrate dev --name init
+npm run seed
 npm run dev
 ```
 
 ------------------------------------------------------------------------
 
+
 ## 📌 Rotas Principais
 
-### Auth
+## 🔐 Auth
 
--   POST `/auth/sign-up`
--   POST `/auth/sign-in`
+### **POST `/auth/sign-up`**
+<details>
+<summary>Exemplo de Body</summary>
 
-### Places
+```json
+{
+  "name": "User",
+  "email": "user@example.com",
+  "password": "123456",
+  "role": "user"
+}
+```
+</details>
 
--   GET `/places`
--   POST `/places`
--   PATCH `/places/:id`
--   DELETE `/places/:id`
+### **POST `/auth/sign-in`**
+<details>
+<summary>Exemplo de Body</summary>
 
-### Comments
+```json
+{
+  "email": "user@example.com",
+  "password": "123456"
+}
+```
+</details>
 
--   GET `/comments/place/:placeId`
--   POST `/comments`
--   DELETE `/comments/:id`
+---
 
-### Ratings
+## 📍 Places
 
--   POST `/ratings`
--   GET `/ratings/place/:placeId`
+### **GET `/places`**
 
-### Availability
+### **GET `/places/:id`**
 
--   POST `/availability`
--   GET `/availability/place/:placeId`
+### **POST `/places`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "name": "Parque Nacional",
+  "description": "Área verde com trilhas",
+  "location": "Rio de Janeiro"
+}
+```
+</details>
+
+### **PUT `/places/:id`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "name": "Parque Nacional Atualizado",
+  "description": "Trilhas + área para piquenique",
+  "location": "RJ - Brasil"
+}
+```
+</details>
+
+### **DELETE `/places/:id`**
+
+---
+
+## 💬 Comments
+
+### **GET `/comments/:placeId`**
+
+### **POST `/comments`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "content": "Lugar incrível!",
+  "placeId": "place_id_aqui"
+}
+```
+</details>
+
+### **DELETE `/comments/:id`**
+
+---
+
+## ⭐ Ratings
+
+### **POST `/ratings`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "score": 5,
+  "placeId": "place_id_aqui"
+}
+```
+</details>
+
+### **GET `/ratings/:placeId`**
+
+---
+
+## 📅 Availability
+
+### **POST `/availability`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "placeId": "place_id_aqui",
+  "date": "2025-01-20T09:00:00.000Z",
+  "isOpen": true,
+  "notes": "Aberto somente pela manhã"
+}
+```
+</details>
+
+### **GET `/availability/:placeId`**
+
+### **PUT `/availability/:availabityId`**
+<details>
+<summary>Exemplo de Body</summary>
+
+```json
+{
+  "placeId": "place_id_aqui",
+  "date": "2025-01-20T09:00:00.000Z",
+  "isOpen": true,
+  "notes": "Aberto somente pela tarde"
+}
+```
+</details>
+
+### **DELETE `/availability/:availabityId`**
 
 ------------------------------------------------------------------------
+
+## 👥 Participantes do Projeto
+- LUIDI DE SOUZA PIRES 
+- Gustavo Moreira Dantas
+- Roberta Mendes da Silva

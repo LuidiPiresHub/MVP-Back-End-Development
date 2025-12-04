@@ -18,16 +18,11 @@ const getAvailabilityByPlace = async (req, res) => {
   res.status(type).json({ message });
 };
 
-const getAvailabilityById = async (req, res) => {
-  const { id } = req.params;
-  const { type, message } = await availabilityServices.getAvailabilityById(id);
-  res.status(type).json({ message });
-};
-
 const updateAvailability = async (req, res) => {
   const { id } = req.params;
-  const { date, isOpen, notes } = req.body;
+  const { placeId, date, isOpen, notes } = req.body;
   const { type, message } = await availabilityServices.updateAvailability(id, {
+    placeId,
     date,
     isOpen,
     notes,
@@ -45,7 +40,6 @@ const deleteAvailability = async (req, res) => {
 export default {
   createAvailability,
   getAvailabilityByPlace,
-  getAvailabilityById,
   updateAvailability,
   deleteAvailability,
 };

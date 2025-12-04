@@ -16,13 +16,6 @@ const getAvailabilityByPlace = async (placeId) => {
   return { type: 200, message: list };
 };
 
-const getAvailabilityById = async (id) => {
-  const item = await prisma.availability.findFirst({ where: { id } });
-  if (!item) return { type: 404, message: 'Disponibilidade não encontrada!' };
-
-  return { type: 200, message: item };
-};
-
 const updateAvailability = async (id, data) => {
   const item = await prisma.availability.update({ where: { id }, data });
   return { type: 200, message: item };
@@ -44,7 +37,6 @@ const deleteAvailability = async (id) => {
 export default {
   createAvailability,
   getAvailabilityByPlace,
-  getAvailabilityById,
   updateAvailability,
   deleteAvailability,
 };

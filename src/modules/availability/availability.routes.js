@@ -6,8 +6,7 @@ import { isAdmin } from '../../middlewares/isAdmin.js';
 const availabilityRouter = Router();
 
 availabilityRouter.post('/', validateToken, isAdmin, availabilityController.createAvailability);
-availabilityRouter.get('/place/:placeId', validateToken, isAdmin, availabilityController.getAvailabilityByPlace);
-availabilityRouter.get('/:id', validateToken, isAdmin, availabilityController.getAvailabilityById);
+availabilityRouter.get('/:placeId', validateToken, isAdmin, availabilityController.getAvailabilityByPlace);
 availabilityRouter.put('/:id', validateToken, isAdmin, availabilityController.updateAvailability);
 availabilityRouter.delete('/:id', validateToken, isAdmin, availabilityController.deleteAvailability);
 

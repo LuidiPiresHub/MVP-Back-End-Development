@@ -2,7 +2,7 @@ import ratingsService from './ratings.service.js';
 
 const createOrUpdateRating = async (req, res) => {
   const { placeId, score } = req.body;
-  const { id: userId } = req.user.id;
+  const { id: userId } = req.user;
 
   const { type, message } = await ratingsService.createOrUpdateRating({
     userId,
